@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light only">
 <meta name="supported-color-schemes" content="light">
-<title>Himanshu — Machine learning theory, UIUC</title>
+<title>Himanshu — Theory of learning in spiking networks, UIUC</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Ibarra+Real+Nova:ital,wght@0,400;0,600;0,700;1,400&family=Public+Sans:wght@400;700&display=swap" rel="stylesheet">
@@ -224,10 +224,11 @@
       <div>
         <h1>Himanshu</h1>
         <div class="flag"></div>
-        <p style="font-family:var(--serif);font-size:1.35rem;line-height:1.5;color:var(--black);margin-bottom:1.5rem">I attempt to solve simple looking problems with over-engineered solutions.</p>
-        <p>I'm a computer science undergraduate at the University of Illinois Urbana-Champaign, graduating in May 2027, and I hope to move into academia. Broadly, my interests sit at the intersection of mathematics, neuroscience, and AI — particularly interpretability and alignment.</p>
-        <p>Right now I'm working on improving direct training algorithms for spiking neural networks, in collaboration with the Pilanci Lab at Stanford.</p>
-        <p>The rest is mostly dynamical systems, graph theory, and neuroscience concepts applied to current models and architectures, with occasional involvement in applied AI and biological tools like CRISPR.</p>
+        <p style="font-family:var(--serif);font-size:1.35rem;line-height:1.5;color:var(--black);margin-bottom:1.5rem">I attempt to solve simple looking problems that are full of surprises.</p>
+        <p>I'm a computer science undergraduate at the University of Illinois Urbana-Champaign with a minor in mathematics, graduating in May 2027, and I hope to move into academia. I work on the theory of learning in spiking neural networks.</p>
+        <p>My starting point was a proof: overparameterised spiking and recurrent threshold networks have a global optimum that a convex program can find. What the proof could not give me was a practical learning algorithm that reaches it, and that gap is what I work on now.</p>
+        <p>Two directions came out of it. The first is local learning rules: networks of QIF neurons have exact gradients, so I use them as a reference to work out what local rules lose, and how learning rules observed in the brain could be made better. The second is architecture: how the structure of a network, its communities and its graph, shapes what it can learn.</p>
+        <p>I'm part of <a href="http://interpretability.web.illinois.edu/">AI Interpretability @ Illinois</a>, and the convex work continues in collaboration with the Pilanci Lab at Stanford.</p>
         <div class="actions">
           <a class="btn btn--solid" href="#/research" data-nav>Read the research</a>
           <a class="btn" href="mailto:himanshu.udupi@gmail.com">Email me</a>
@@ -245,16 +246,16 @@
 
       <div class="interests">
         <div class="interest">
-          <h4>Interpretability and alignment</h4>
-          <p>Understanding what happens inside a model well enough to say why it behaved a certain way, and using that to make its behaviour something you can rely on rather than hope for.</p>
+          <h4>Local learning rules</h4>
+          <p>What a synapse can compute from the information it actually has. I compare local rules against the exact gradient to see which terms they drop, where they break down, and what a better rule would need.</p>
         </div>
         <div class="interest">
-          <h4>Dynamical systems and graphs</h4>
-          <p>Treating training and inference as systems that evolve over time, and borrowing structure from graph theory to say something about where they settle.</p>
+          <h4>Architecture and graph structure</h4>
+          <p>How communities, motifs and connectivity decide what a network can represent and how stably it learns, using threshold-linear networks and graph rules as the mathematical handle.</p>
         </div>
         <div class="interest">
-          <h4>Neuroscience in architectures</h4>
-          <p>Spiking models and the optimisation theory behind them — which ideas from biology survive contact with a real training objective. Occasionally applied AI and biological tools like CRISPR.</p>
+          <h4>Convex analysis of training</h4>
+          <p>Rewriting the training of spiking and recurrent threshold networks as convex programs, so that questions about global optima and the distance to them have exact answers.</p>
         </div>
       </div>
 
@@ -270,7 +271,7 @@
     <section class="section" id="research">
       <div class="section-head">
         <h2>Research</h2>
-        <p>Ongoing work in machine learning theory at UIUC.</p>
+        <p>Papers and ongoing work on the theory of learning in spiking networks.</p>
       </div>
 
       <article class="entry">
@@ -284,6 +285,53 @@
             <span class="tag">arXiv:2605.08022</span>
           </div>
           <p style="margin-top:1.25rem"><a class="btn btn--sm" href="https://arxiv.org/abs/2605.08022">Read the preprint</a></p>
+        </div>
+      </article>
+
+      <hr class="rule">
+
+      <article class="entry">
+        <div class="art art--c1"></div>
+        <div>
+          <h3>Recurrent Modular Structure in Spiking Neural Network Reinforcement Learning</h3>
+          <p>With Vikram Ramavarapu and Ashish Gautam (Oak Ridge National Laboratory). We introduce modular recurrent spiking networks for reinforcement learning, together with Map-STDP, a local learning rule that keeps spiking activity inside its community. Map-STDP improves mean return on CartPole by 65 to 87 across three spiking neuron models, and the modular actor improves final return on LunarLander by 36 to 41 over a feed-forward actor. I checked the main proof, identified the scaling bottleneck of the rule, and now lead the theory side: relating the rule to combinatorial threshold-linear networks.</p>
+          <div>
+            <span class="tag">Modularity</span>
+            <span class="tag">Local learning</span>
+            <span class="tag">arXiv:2611.14262</span>
+          </div>
+          <p style="margin-top:1.25rem"><a class="btn btn--sm" href="https://arxiv.org/abs/2611.14262">Read the preprint</a></p>
+        </div>
+      </article>
+
+      <hr class="rule">
+
+      <article class="entry">
+        <div class="art art--r2"></div>
+        <div>
+          <h3>Exact QIF gradients as a teacher for local learning rules</h3>
+          <p>With Shrey Mathur and Anand Balivada. Local learning rules for spiking networks write the weight update as an eligibility trace times a learning signal, and so drop a non-local part of the gradient. Because the gradients of QIF neurons are exact, we use them as a teacher to test whether that part can be fitted once and reused. It cannot: the fitted rule ends at three times the loss of the plain local rule. Writing every gradient exactly as past-facing RTRL shows why. The local trace is well behaved inside a capacity set by the input currents, while the dropped terms are rank-one cross blocks whose error grows geometrically with the number of targets.</p>
+          <div>
+            <span class="tag">Local learning</span>
+            <span class="tag">RTRL</span>
+            <span class="tag">Ongoing</span>
+          </div>
+        </div>
+      </article>
+
+      <hr class="rule">
+
+      <article class="entry">
+        <div class="art art--b1"></div>
+        <div>
+          <h3>Skip the Compressor: Coding Agents Fix More Issues When They Pick Whole Files</h3>
+          <p>With Xiaocong Yang, Rishit Chatterjee, Vikram Ramavarapu and ChengXiang Zhai. Large repositories do not fit in a coding agent's context, and the usual fixes fall short: retrievers pick code that looks like the issue, and compressors delete text so that edits fail to apply. Under the same token budget on 300 recent SWE-rebench issues, a simple selector that shows whole files verbatim resolved 43.7% and 46.7% of issues with two frontier models, 6.3 points ahead of the best compressor.</p>
+          <div>
+            <span class="tag">Coding agents</span>
+            <span class="tag">Context selection</span>
+            <span class="tag">arXiv:2610.21073</span>
+          </div>
+          <p style="margin-top:1.25rem"><a class="btn btn--sm" href="https://arxiv.org/abs/2610.21073">Read the preprint</a></p>
         </div>
       </article>
 
@@ -335,21 +383,6 @@
       <hr class="rule">
 
       <article class="entry">
-        <div class="art art--r2"></div>
-        <div>
-          <h3>B-EDIS: measuring overthinking in reasoning chains</h3>
-          <p>An early-stage framework that treats a language model's reasoning trace as a dynamical system and scores its instability across batched samples. The open problem is segmentation — deciding where one reasoning step ends — which I'm approaching with Self-Ask and Socratic scaffolds so the measure transfers across domains.</p>
-          <div>
-            <span class="tag">Reasoning traces</span>
-            <span class="tag">Dynamical systems</span>
-            <span class="tag">In progress</span>
-          </div>
-        </div>
-      </article>
-
-      <hr class="rule">
-
-      <article class="entry">
         <div class="art art--k1"></div>
         <div>
           <h3>zScore: A Universal Decentralised Reputation System for the Blockchain Economy</h3>
@@ -379,7 +412,7 @@
           <div>
             <h4>AI/ML Engineer — PVL Labs (Zeru Finance)</h4>
             <p>Built a credit scoring system for DeFi lending from unsupervised clustering and neural networks, the work that became zScore. Applied bio-inspired optimisation, particle swarm in particular, which raised model accuracy and relevance by roughly half, and turned the resulting analysis of user behaviour into findings the team used to shape protocol and business decisions.</p>
-            <p style="margin-top:1rem">zScore shipped as Zeru's core primitive: a behaviour-centric neural model that scores a wallet from its onchain history, extended with real-world credentials through zkTLS, and now the layer the protocol's undercollateralised lending is priced against.</p>
+            <p style="margin-top:1rem">zScore shipped as Zeru's core primitive: a behaviour-centric neural model that scores a wallet from its onchain history, extended with real-world credentials through zkTLS, and now the layer the protocol's undercollateralised lending is priced against. It was integrated into Etherscan in October 2025, passed one million score checks there by August 2026, and is now computed for more than 320 million wallets across 30+ chains.</p>
           </div>
         </div>
         <div class="row">
@@ -389,6 +422,7 @@
             <p>Built a fully automated clustering pipeline for unlabelled data that adaptively picks among a range of algorithms, validated it across several domains, and cut time spent on data mining and clustering by 10–20%. Later integrated it with an LLM for domain-specific feature engineering.</p>
           </div>
         </div>
+      </div>
     </section>
 
     <hr class="rule">
@@ -426,7 +460,14 @@
           <div class="when">UIUC</div>
           <div>
             <h4>Xiaocong Yang and ChengXiang Zhai</h4>
-            <p>Co-authors on the spiking networks paper, which convexifies parallel recurrent threshold networks and turns that into a training algorithm.</p>
+            <p>Co-authors on the spiking networks paper, which convexifies parallel recurrent threshold networks and turns that into a training algorithm, and on the coding-agents paper.</p>
+          </div>
+        </div>
+        <div class="row">
+          <div class="when">UIUC · Oak Ridge</div>
+          <div>
+            <h4>Vikram Ramavarapu and Ashish Gautam</h4>
+            <p>Co-authors on the modular spiking networks paper, where the local rule that keeps activity inside communities comes from.</p>
           </div>
         </div>
       </div>
@@ -435,7 +476,7 @@
     <div class="cta">
       <div>
         <h2>Open to research collaborations</h2>
-        <p>Particularly on convex analysis of network training, or on measuring what reasoning models are doing when they run long.</p>
+        <p>Particularly on local learning rules for spiking networks, the role of network structure in learning, or convex analysis of network training.</p>
       </div>
       <a class="btn btn--invert" href="mailto:himanshu.udupi@gmail.com">Get in touch</a>
     </div>
@@ -472,7 +513,7 @@ function route(){
 
   // one-pager: everything else is a section anchor
   show("/");
-  document.title = "Himanshu — Machine learning theory, UIUC";
+  document.title = "Himanshu — Theory of learning in spiking networks, UIUC";
   const id = hash.replace(/^\//,"");
   if(sectionIds.includes(id)){
     const target = document.getElementById(id);
@@ -518,3 +559,4 @@ route();
 </script>
 </body>
 </html>
+
