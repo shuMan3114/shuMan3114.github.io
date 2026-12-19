@@ -38,6 +38,8 @@ def write(path, text):
     path.write_text(text, encoding="utf-8")
     written.add(str(path.relative_to(ROOT)))
 def warn(msg):
+    if msg in warnings:
+        return
     warnings.append(msg)
     print("  ! " + msg)
 
@@ -53,8 +55,10 @@ def read_manifest():
     """posts.txt:
         # comment
         ## Topic name
-        Title of a planned post
         Title of a published post | 2026-12-20 | interp/my-post.tex
+    Each topic points to the section about it in the intro post, found by the
+    label plan:<topic-folder> (e.g. \\label{plan:interp}); "## Name -> other:label" picks another.
+    Lines without a date and file are ignored (they never appear on the site).
     Posts above the first topic are shown at the top of the blog ("Start here").
     """
     if not MANIFEST.exists():
@@ -66,11 +70,14 @@ def read_manifest():
         if not line or (line.startswith("#") and not line.startswith("## ")):
             continue
         if line.startswith("## "):
-            name = line[3:].strip()
-            current = {"name": name, "slug": slugify(name), "posts": []}
+            name, _, plan = line[3:].partition("->")
+            name = name.strip()
+            current = {"name": name, "slug": slugify(name), "posts": [], "plan": plan.strip() or "plan:" + slugify(name)}
             topics.append(current)
             continue
         parts = [p.strip() for p in line.split(" | ")]
+        if len(parts) < 3:
+            continue          # not published: kept out of the site entirely
         post = {"title": parts[0], "topic": current, "line": n, "published": False}
         if len(parts) >= 3 and parts[2]:
             src = HERE / parts[2]
@@ -263,17 +270,29 @@ def nice_date(d):
     except Exception:
         return d
 
-def post_list(posts, from_dir, show_topic=False):
+def post_list(posts, from_dir, empty="Nothing published here yet."):
     out = []
     for p in posts:
-        if p["published"]:
-            href = rel(from_dir, post_dir(p) / "index.html")
-            dek = f'<p>{p["dek_text"]}</p>' if p.get("dek_text") else ""
-            tag = f'<span class="tag">{html.escape(p["topic"]["name"])}</span>' if show_topic and p["topic"]["name"] else ""
-            out.append(f'<a class="post-link" href="{href}"><div class="when">{nice_date(p["date"])}</div><div><h3>{html.escape(p["title"])}</h3>{dek}{tag}</div></a>')
-        else:
-            out.append(f'<div class="post-link planned"><div class="when">Planned</div><div><h3>{html.escape(p["title"])}</h3></div></div>')
+        if not p["published"]:
+            continue
+        href = rel(from_dir, post_dir(p) / "index.html")
+        dek = f'<p>{p["dek_text"]}</p>' if p.get("dek_text") else ""
+        out.append(f'<a class="post-link" href="{href}"><div class="when">{nice_date(p["date"])}</div><div><h3>{html.escape(p["title"])}</h3>{dek}</div></a>')
+    if not out:
+        return f'<p class="none">{empty}</p>' if empty else ""
     return '<div class="posts">' + "".join(out) + "</div>"
+
+def plan_pointer(t, from_dir, registry, intro):
+    """'What's planned' link from a topic to its section in the intro post."""
+    r = registry.get(t["plan"])
+    if r:
+        q = r["post"]
+        href = rel(from_dir, post_dir(q) / "index.html") + "#" + t["plan"]
+        return f'<p class="plan">What\'s planned for this topic: <a href="{href}">§{r["num"]} of “{html.escape(q["title"])}”</a></p>'
+    if intro:
+        warn(f'topic "{t["name"]}": no section labelled {t["plan"]} yet; linking to the top of the intro post')
+        return f'<p class="plan">What\'s planned for this topic: <a href="{rel(from_dir, post_dir(intro) / "index.html")}">“{html.escape(intro["title"])}”</a></p>'
+    return '<p class="plan">What\'s planned for this topic is coming soon in the introductory post.</p>'
 
 
 # ----------------------------------------------------------------- build
@@ -390,29 +409,32 @@ def main():
         write(here / "index.html", page(f'{p["title"]} — {SITE_TITLE}', here, main, p["dek_text"], KATEX))
 
     # 3. topic pages and the blog home page
+    first = [q for q in topics[0]["posts"] if q["published"]]
+    intro = first[0] if first else None
     for t in topics:
         if not t["name"]:
             continue
         d = OUT / t["slug"]
-        d.mkdir(parents=True, exist_ok=True)
         main = f"""<div class="wrap"><section class="section">
   <p class="crumb"><a href="{rel(d, OUT / "index.html")}">Blog</a></p>
   <div class="section-head"><h1>{html.escape(t["name"])}</h1></div>
+  {plan_pointer(t, d, registry, intro)}
   {post_list(t["posts"], d)}
 </section></div>"""
         write(d / "index.html", page(f'{t["name"]} — Blog — {SITE_TITLE}', d, main))
 
     parts = []
-    first = topics[0]["posts"]
     if first:
-        parts.append(f'<section class="topic start">{post_list(first, OUT)}</section>')
+        parts.append(f'<section class="topic start">{post_list(first, OUT, empty="")}</section>')
     for t in topics[1:]:
         n = sum(q["published"] for q in t["posts"])
-        count = f"{n} published · {len(t['posts']) - n} planned"
+        count = f'{n} post{"" if n == 1 else "s"}' if n else ""
         parts.append(f"""<section class="topic" id="{t["slug"]}">
   <div class="topic-head"><h2><a href="{t["slug"]}/index.html">{html.escape(t["name"])}</a></h2><small>{count}</small></div>
+  {plan_pointer(t, OUT, registry, intro)}
   {post_list(t["posts"], OUT)}
-</section>""")
+</section>"""
+        )
     main = f"""<div class="wrap"><section class="section">
   <div class="section-head"><h1>Blog</h1><p>Thoughts on stuff, written as I work through them.</p></div>
   {"".join(parts)}

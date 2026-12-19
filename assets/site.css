@@ -105,8 +105,6 @@ a.post-link:hover h3{text-decoration:underline;text-underline-offset:4px}
 .post-link h3{font-size:1.35rem}
 .post-link p{max-width:64ch;font-size:.95rem;margin-top:.4rem}
 .post-link .tag{margin-top:.75rem}
-.post-link.planned h3{font-weight:600;color:#8a8a93}
-.post-link.planned .when{color:#8a8a93}
 @media (min-width:800px){.post-link{grid-template-columns:180px 1fr;gap:3rem;align-items:start}}
 .post-link .tag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--black);border:1px solid var(--line);padding:.2rem .6rem}
 
@@ -153,3 +151,6 @@ a.post-link:hover h3{text-decoration:underline;text-underline-offset:4px}
 
 .skip{position:absolute;left:-9999px}
 .skip:focus{left:1rem;top:1rem;background:#000;color:#fff;padding:.6rem 1rem;z-index:60}
+.plan{font-size:.95rem;margin:0 0 1rem}
+.plan a{font-weight:700}
+.none{color:#8a8a93;font-size:.95rem;padding:1.25rem 0;border-top:1px solid var(--line)}
