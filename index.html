@@ -119,7 +119,7 @@
 
   /* interests */
   .interests{display:grid;gap:2rem}
-  @media (min-width:800px){.interests{grid-template-columns:repeat(3,1fr);gap:3rem}}
+  @media (min-width:800px){.interests{grid-template-columns:repeat(2,1fr);gap:3rem 4rem}}
   .interest{border-top:2px solid var(--black);padding-top:1.25rem}
   .interest h4{margin-bottom:.6rem}
   .interest p{font-size:.95rem}
@@ -207,7 +207,7 @@
       <a href="#/research" data-nav>Research</a>
       <a href="#/corporate" data-nav>Corporate</a>
       <a href="#/collaborations" data-nav>Collaborations</a>
-      <a href="blog.html">Blog</a>
+      <a href="blog/index.html">Blog</a>
     </nav>
   </div>
 </header>
@@ -225,10 +225,10 @@
         <h1>Himanshu</h1>
         <div class="flag"></div>
         <p style="font-family:var(--serif);font-size:1.35rem;line-height:1.5;color:var(--black);margin-bottom:1.5rem">I attempt to solve simple looking problems that are full of surprises.</p>
-        <p>I'm a computer science undergraduate at the University of Illinois Urbana-Champaign with a minor in mathematics, graduating in May 2027, and I hope to move into academia. I work on the theory of learning in spiking neural networks.</p>
-        <p>My starting point was a proof: overparameterised spiking and recurrent threshold networks have a global optimum that a convex program can find. What the proof could not give me was a practical learning algorithm that reaches it, and that gap is what I work on now.</p>
-        <p>Two directions came out of it. The first is local learning rules: networks of QIF neurons have exact gradients, so I use them as a reference to work out what local rules lose, and how learning rules observed in the brain could be made better. The second is architecture: how the structure of a network, its communities and its graph, shapes what it can learn.</p>
-        <p>I'm part of <a href="http://interpretability.web.illinois.edu/">AI Interpretability @ Illinois</a>, and the convex work continues in collaboration with the Pilanci Lab at Stanford.</p>
+        <p>I am a computer science undergraduate at UIUC with a mathematics minor, graduating in May 2027, and I hope to move into academia.</p>
+        <p>I want to understand how different learning rules shape the dynamics of neural networks, how these dynamics interact with network architecture, and how they determine the representations networks learn, the solutions they reach and their ability to generalise. My curiosity is to see how organisms do this, and hence I would like to answer these questions with both theory and animal data.</p>
+        <p>I take a physics-inspired approach, where I start from an ideal situation and then move to finite and non-ideal ones. I started from spiking and threshold networks, since they are closer to how neurons in our brains are abstracted. My first paper shows that for a class of overparameterised spiking and threshold networks, training can be rewritten as a convex problem whose global minimum can be found exactly. Finding that minimum did not settle generalisation, which was the second half of what I wanted to know, and hence I became curious about how learning dynamics evolve and when feature learning helps.</p>
+        <p>I am part of <a href="http://interpretability.web.illinois.edu/">AI Interpretability @ Illinois</a> and I continue the convex work with the <a href="#/collaborations" data-nav>Pilanci Lab at Stanford</a>.</p>
         <div class="actions">
           <a class="btn btn--solid" href="#/research" data-nav>Read the research</a>
           <a class="btn" href="mailto:himanshu.udupi@gmail.com">Email me</a>
@@ -247,21 +247,25 @@
       <div class="interests">
         <div class="interest">
           <h4>Local learning rules</h4>
-          <p>What a synapse can compute from the information it actually has. I compare local rules against the exact gradient to see which terms they drop, where they break down, and what a better rule would need.</p>
+          <p>Backpropagation is implausible in the brain, and yet organisms learn new things very quickly. My curiosity is to see what a synapse can compute from the information that is local to it, and my larger aim is to develop better learning rules, starting from the learning rules observed in the brain.</p>
         </div>
         <div class="interest">
-          <h4>Architecture and graph structure</h4>
-          <p>How communities, motifs and connectivity decide what a network can represent and how stably it learns, using threshold-linear networks and graph rules as the mathematical handle.</p>
+          <h4>Communities and structure</h4>
+          <p>I want to understand how neural networks form communities of neurons to organise information, and how those communities let a network learn, preserve and update structured computations. I also wonder how the brain develops such specialised areas online, and whether there is a learning rule that enforces such modularity.</p>
         </div>
         <div class="interest">
-          <h4>Convex analysis of training</h4>
-          <p>Rewriting the training of spiking and recurrent threshold networks as convex programs, so that questions about global optima and the distance to them have exact answers.</p>
+          <h4>What the trained network has learnt</h4>
+          <p>The second half of my question is what the trained network has learnt, which is a question of interpretability. My hypothesis is that latent communities could represent memories, and that recalling a memory would mean landing the network in the right community.</p>
+        </div>
+        <div class="interest">
+          <h4>Biosecurity</h4>
+          <p>This is a side project, and I am picking up from where I left off four years ago, when I presented on combining CRISPR with phage therapy at a school symposium. My current curiosity is around screening and safeguards for designed proteins.</p>
         </div>
       </div>
 
       <div class="interests-cta">
-        <a class="btn btn--solid" href="blog.html">Blog</a>
-        <p>Longer notes on all three, written as I work through them.</p>
+        <a class="btn btn--solid" href="blog/index.html">Blog</a>
+        <p>Longer notes on these, written as I work through them.</p>
       </div>
     </section>
 
@@ -559,4 +563,3 @@ route();
 </script>
 </body>
 </html>
-

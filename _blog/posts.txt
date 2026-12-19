@@ -1,0 +1,35 @@
+# The blog's table of contents. Edit this, then run:  python3 _blog/build.py
+#
+#   ## Topic name                       starts a topic (its own folder: blog/<topic>/)
+#   A planned post title                listed on the blog as "Planned"
+#   Title | 2026-12-20 | interp/x.tex   published: date and source file (.tex or .md, path inside _blog/)
+#
+# Posts above the first topic show at the top of the blog page.
+# Order here is the order on the site. Lines starting with a single # are notes.
+
+Introducing Me! - This Blog
+
+## Interp
+My biased view of interpretability pt 1: what kinda hoc'er are you
+My biased view of interpretability pt 2: SAEs and why I love them
+Who's good and why are they fire pt 1: an undergrad's tutorial of neural geometry
+Who's good and why are they fire pt 2: an undergrad's tutorial of steering on manifolds
+
+## Learning Rules
+Fields be Mean pt 1: a mini review of statistical mechanics of learning
+Fields be Mean pt 2: a mini review for spiking neural networks
+Fields be Mean pt 3: concentrating at small sizes, and how we make them manageable
+Playing around with surrogate gradients in SNNs
+How much of a Jacobian do we need for SNN learning
+
+## Bio x Safety
+Fold them 'Teins: are reliable safeguards for proteins achievable?
+Tying Da Knot: another fun perspective of proteins and how they work
+Understanding CRISPR and other gene editors: a mathematical perspective
+Who dat izzz: screening inputs and not outputs, and my opinions / fun experiments
+
+## Structure & Dynamics
+On Modularity of neural networks pt 1
+On Modularity of neural networks pt 2
+Cycles Go Brr: limit cycles are Da G.O.A.Ts
+Experimenting on SNNs: finding cycles

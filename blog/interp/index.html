@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
+<title>Interp — Blog — Himanshu</title>
+<meta name="description" content="">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ibarra+Real+Nova:ital,wght@0,400;0,600;0,700;1,400&family=Public+Sans:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="scrim"></div>
+<header class="site-head">
+  <div class="wrap">
+    <a class="logo" href="../../index.html"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect width="10" height="10" fill="#000"/><rect x="14" y="14" width="10" height="10" fill="#000"/></svg><span>Himanshu</span></a>
+    <button class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+      <svg width="24" height="18" viewBox="0 0 24 18" aria-hidden="true"><g fill="#000"><rect width="24" height="2"/><rect y="8" width="24" height="2"/><rect y="16" width="24" height="2"/></g></svg>
+    </button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="../../index.html#/about">About</a>
+      <a href="../../index.html#/interests">Interests</a>
+      <a href="../../index.html#/research">Research</a>
+      <a href="../../index.html#/corporate">Corporate</a>
+      <a href="../../index.html#/collaborations">Collaborations</a>
+      <a href="../index.html" class="current">Blog</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="wrap"><section class="section">
+  <p class="crumb"><a href="../index.html">Blog</a></p>
+  <div class="section-head"><h1>Interp</h1></div>
+  <div class="posts"><div class="post-link planned"><div class="when">Planned</div><div><h3>My biased view of interpretability pt 1: what kinda hoc&#x27;er are you</h3></div></div><div class="post-link planned"><div class="when">Planned</div><div><h3>My biased view of interpretability pt 2: SAEs and why I love them</h3></div></div><div class="post-link planned"><div class="when">Planned</div><div><h3>Who&#x27;s good and why are they fire pt 1: an undergrad&#x27;s tutorial of neural geometry</h3></div></div><div class="post-link planned"><div class="when">Planned</div><div><h3>Who&#x27;s good and why are they fire pt 2: an undergrad&#x27;s tutorial of steering on manifolds</h3></div></div></div>
+</section></div>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <a class="logo" href="../../index.html"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect width="10" height="10"/><rect x="14" y="14" width="10" height="10"/></svg><span>Himanshu</span></a>
+    <small>Urbana-Champaign, Illinois</small>
+    <div class="socials">
+      <a href="https://github.com/shuMan3114" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.7.5.7 5.6.7 11.9c0 5 3.3 9.3 7.8 10.8.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 1.8 2.7 1.3 3.4 1 .1-.7.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .4.2.7.8.6a11.4 11.4 0 0 0 7.8-10.8C23.3 5.6 18.3.5 12 .5z"/></svg></a>
+      <a href="https://scholar.google.com/citations?user=BhUfEs8AAAAJ&amp;hl=en" aria-label="Google Scholar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 1 8l11 6 9-4.9V16h2V8L12 2zM5 13.2V17c0 2.2 3.1 4 7 4s7-1.8 7-4v-3.8l-7 3.8-7-3.8z"/></svg></a>
+      <a href="mailto:himanshu.udupi@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20v14H2V5zm10 8L3.2 7H20.8L12 13z"/></svg></a>
+    </div>
+  </div>
+</footer>
+<script>
+const head = document.querySelector(".site-head");
+addEventListener("scroll", () => head.classList.toggle("stuck", window.scrollY > 24));
+const burger = document.querySelector(".burger"), scrim = document.querySelector(".scrim");
+function closeNav(){ document.body.classList.remove("nav-open"); burger.setAttribute("aria-expanded","false"); }
+burger.addEventListener("click", () => { const o = document.body.classList.toggle("nav-open"); burger.setAttribute("aria-expanded", String(o)); });
+scrim.addEventListener("click", closeNav);
+addEventListener("keydown", e => { if (e.key === "Escape") closeNav(); });
+</script>
+</body>
+</html>

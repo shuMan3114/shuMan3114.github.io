@@ -1,0 +1,43 @@
+% Copy this file to start a post, e.g. _blog/interp/sae-love.tex,
+% then add a line for it in _blog/posts.txt and run: python3 _blog/build.py
+% Only what's between \begin{document} and \end{document} is used;
+% the post's title and date come from posts.txt.
+\documentclass{article}
+\usepackage{amsmath,graphicx,hyperref}
+\begin{document}
+
+% Optional: becomes the grey summary under the title and on the blog list.
+\begin{abstract}
+One or two sentences on what this post is about.
+\end{abstract}
+
+\section{A section}\label{sec:intro}
+Sections are numbered. Refer to one with Section~\ref{sec:intro}.
+
+\section{Maths}\label{sec:maths}
+Inline maths $W x + b$, and numbered equations:
+\begin{equation}\label{eq:example}
+  \mathcal{L}(\theta) = \tfrac{1}{2}\lVert y - f_\theta(x) \rVert^2
+\end{equation}
+Refer to it as \eqref{eq:example}. Equations without a \verb|\label| are not numbered.
+
+\section{Figures}
+\begin{figure}
+  \includegraphics{my-figure.png}   % put the image next to this .tex file (png, jpg or svg)
+  \caption{What the figure shows.}\label{fig:example}
+\end{figure}
+See Figure~\ref{fig:example}.
+
+\section{Linking to other posts}
+Any label from ANY published post works: \ref{sec:intro} becomes
+"2 in “Post title”" if sec:intro lives in another post.
+Labels must be unique across the whole blog, so prefix them, e.g.
+\verb|\label{sae:sec:superposition}|. All labels are listed in _blog/labels.json.
+
+Link a whole post by its file name: \postref{introducing-me},
+or with your own text: \postref[my first post]{introducing-me}.
+
+Footnotes\footnote{Like this.}, \textbf{bold}, \emph{italics}, \href{https://example.org}{links},
+lists and \verb|code| all work as in LaTeX. For citations, put a .bib file
+next to the post and use \verb|\cite{key}|.
+\end{document}
