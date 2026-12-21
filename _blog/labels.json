@@ -1,1 +1,60 @@
-{}
+{
+ "intro:fig:intro": {
+  "post": "introducing-me",
+  "kind": "figure",
+  "number": "1"
+ },
+ "intro:fig:the": {
+  "post": "introducing-me",
+  "kind": "figure",
+  "number": "2"
+ },
+ "intro:sec:ai": {
+  "post": "introducing-me",
+  "kind": "section",
+  "number": "4",
+  "title": "General AI Use Disclosure"
+ },
+ "intro:sec:list": {
+  "post": "introducing-me",
+  "kind": "section",
+  "number": "3",
+  "title": "Blogs Published / Blogs Planned"
+ },
+ "intro:sec:topics": {
+  "post": "introducing-me",
+  "kind": "section",
+  "number": "2",
+  "title": "Different Types of Blogs and Topics Covered"
+ },
+ "intro:sec:why": {
+  "post": "introducing-me",
+  "kind": "section",
+  "number": "1",
+  "title": "Why Blog? Why Now?"
+ },
+ "plan:bio-x-safety": {
+  "post": "introducing-me",
+  "kind": "section",
+  "number": "3.3",
+  "title": "Bio x Safety"
+ },
+ "plan:interp": {
+  "post": "introducing-me",
+  "kind": "section",
+  "number": "3.1",
+  "title": "Interp"
+ },
+ "plan:learning-rules": {
+  "post": "introducing-me",
+  "kind": "section",
+  "number": "3.2",
+  "title": "Learning Rules"
+ },
+ "plan:structure-dynamics": {
+  "post": "introducing-me",
+  "kind": "section",
+  "number": "3.4",
+  "title": "Structure & Dynamics"
+ }
+}

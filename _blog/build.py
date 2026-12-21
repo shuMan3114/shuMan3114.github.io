@@ -186,7 +186,7 @@ def number_things(p):
         i = re.search(r'id="([^"]+)"', m[1])
         if i:
             labels[i[1]] = {"kind": "figure", "num": str(fig[0])}
-        inner = re.sub(r"<figcaption>", f"<figcaption><strong>Figure {fig[0]}.</strong> ", m[2], count=1)
+        inner = re.sub(r"<figcaption[^>]*>", f"<figcaption><strong>Figure {fig[0]}.</strong> ", m[2], count=1)
         return f"<figure{m[1]}>{inner}</figure>"
     body = FIG.sub(do_fig, body)
     p["body"], p["labels"] = body, labels

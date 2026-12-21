@@ -1,0 +1,99 @@
+% Introducing Me! -- goes in _blog/intro/introducing-me.tex
+% posts.txt line (top, above the first ## topic):
+%   Introducing Me! | 2026-12-20 | intro/introducing-me.tex
+% Title and date come from posts.txt. Images go next to this file.
+%
+% To add a picture anywhere, paste this and change the name/caption/label:
+%   \begin{figure}
+%     \includegraphics{my-image.png}
+%     \caption{What it shows.}\label{intro:fig:something}
+%   \end{figure}
+\documentclass{article}
+\usepackage{amsmath,graphicx,hyperref}
+\begin{document}
+
+\begin{abstract}
+Hello everybody! This post explains why I'm writing blogs and how they're organised, and keeps a running list of posts that are published or in the works.
+\end{abstract}
+
+Before anything else, a bit about me. I'm a CS senior at UIUC (with a math minor) and I work on how neural networks learn, mainly learning dynamics, learning rules and how the structure of a network shapes what it can learn. I've written a couple of papers along the way and I'm currently applying to grad school.
+
+\begin{figure}
+  \includegraphics{intro-figure.jpg}
+  \caption{}\label{intro:fig:intro}
+\end{figure}
+
+\section{Why Blog? Why Now?}\label{intro:sec:why}
+The short answer: the blog keeps me from going insane over grad application anxiety, and keeps me busy instead of rotting in bed :).
+
+The longer answer is that after writing a couple of manuscripts and taking a research-heavy class on campus, I realised that being able to communicate your own thought process is a vital skill. LLMs make it easier to standardise this, but I feel unsatisfied every time an LLM ``polishes'' my work. So a semester ago, I decided to start practising writing and explaining hard concepts to different audiences. I made a portfolio page with a blog section, which then sat idle for about four months.
+
+\begin{figure}
+  \includegraphics{proud-of-the.png}
+  \caption{Me being proud of ``The''. (Meme via \href{https://www.pinterest.com/ideas/writing-research-paper-meme/932878680941/}{Pinterest}.)}\label{intro:fig:the}
+\end{figure}
+
+This semester I was introduced to the ``less is more'' philosophy: one neatly explained result is always better than a pile of rushed ones. Professor Engelken also said, ``Good scientists know how to present to their audience; bad scientists hide behind the technicality hoping they come off as smart.'' I felt I was one of the bad scientists, so these blogs are my attempt at tailoring content to the audience I want to reach. Each blog (or each subsection of a blog) will have a tag for the audience I'm writing for. There are two tags for now: Biology and Math.
+
+Winter break is the perfect time to get into writing, and keeping busy will keep me sane until I'm back to schoolwork and research.
+
+\section{Different Types of Blogs and Topics Covered}\label{intro:sec:topics}
+Now that you know my motivation and my big-picture goals, it's time to narrow down the general topics and explain why I picked them, before getting into the different types of blogs.
+
+The first theme is how neural networks learn tasks. Even when the task is the same, there are two sources of variation in how a network learns it:
+\begin{enumerate}
+  \item How does the learning rule used to train a network determine what it can learn?
+  \item How does the connectivity between neurons (the architecture) determine what it can learn?
+\end{enumerate}
+Both questions came from being told that training neural networks was a dark art, and that different optimizers and regularizers had to be used to get the best possible performance. I hope these posts will work as reviews, fun small tutorials and experiments. In short, most of them will be, as Lazarbeam puts it, me doing ``Dum Shit Science''.
+
+The second theme is safety, which means understanding neural networks that are considerably larger and keeping them from being used to cause harm. This covers mechanistic interp and bio x safety. Why these topics? Well, as usual, I have a deep interest in interp and in safety in general (given the recent events, like the OpenAI/Hugging Face incident discussed in Anthropic's August 2026 Risk Report \cite{anthropic2026riskreport}). In particular, I'm a huge believer that there is an elegant (mathematical) way to understand what each neuron does (yes, I'm aware of Goodfire's recent articles). However, my introduction to interp has been very rushed, and I still consider myself a bit too far behind in the field to make a contribution. So these posts will be explainers, me reproducing some results, or me arguing for the bigger-picture view above.
+
+For bio x safety, it's a combination of prior interest and genuine fear. In high school, I was interested in using gene-editing mechanisms to combat antibiotic-resistant bacteria. I was also curious whether ML could dig through genomic data to find insights, or predict the probability of a mutation arising in bacteria given the conditions they were exposed to. Four years later, some of my wildest dreams of using ML/AI to combat antibiotic resistance might become a reality. However, I'm more concerned about how these tools could also be used to engineer widespread suffering, worst of all through viruses or bacteria whose mutations can be passed off as natural selection, with no concrete way to trace them back to the perpetrators. So in the long run, these posts will mainly review the biosecurity field and share some of my opinions and next steps. As usual, I still believe we can mathematically prevent certain protein configurations / foldings from being generated by the AI model in question, and I'm excited to see if this holds up in practical implementations or as I read through the literature!!
+
+% --- NEW paragraph (written by Claude to finish the section) ---
+As for the types of blogs, most posts will be one of three kinds. Some will be mini reviews of a field or a line of papers, some will be explainers and tutorials that slowly walk through one idea (sometimes a key theorem from a book I'm reading), and some will be small experiments where I reproduce a result or poke at something I'm curious about. Below is the list of what's planned for each topic, with the week each post should come out. I'm aiming for 3--4 posts a week across the topics, and at least one a week no matter what. It will change as I read more, and posts will get linked here as they come out.
+% --- end of new paragraph ---
+
+\section{Blogs Published / Blogs Planned}\label{intro:sec:list}
+Week 1 starts on December 22.
+
+Introducing Me! (this post)
+
+\subsection{Interp}\label{plan:interp}
+\begin{itemize}
+  \item My biased view of interpretability pt 1: what kinda hoc'er are you --- Week 1
+  \item My biased view of interpretability pt 2: SAEs and why I love them --- Week 2
+  \item Who's good and why are they fire pt 1: A tutorial of neural geometry --- Week 3
+  \item Who's good and why are they fire pt 2: A tutorial of steering on manifolds --- Week 4
+\end{itemize}
+
+\subsection{Learning Rules}\label{plan:learning-rules}
+\begin{itemize}
+  \item Fields be Mean pt 1: a mini review of statistical mechanics of learning --- Week 1
+  \item Fields be Mean pt 2: a mini review for spiking neural networks --- Week 2
+  \item Fields be Mean pt 3: concentrating at small sizes, and how we make them manageable --- Week 3
+  \item Playing around with eml forms in SNNs --- Week 3
+  \item How much of a Jacobian do we need for SNN learning? --- Week 4
+\end{itemize}
+
+\subsection{Bio x Safety}\label{plan:bio-x-safety}
+\begin{itemize}
+  \item Fold them 'Teins: are reliable safeguards for proteins achievable? --- Week 1
+  \item Tying Da Knot: another fun perspective on proteins and how they work --- Week 2
+  \item Understanding CRISPR and other gene editors: a mathematical perspective --- Week 3
+  \item Who dat izzz: screening inputs and not outputs, and my opinions / fun experiments --- Week 4
+\end{itemize}
+
+\subsection{Structure \& Dynamics}\label{plan:structure-dynamics}
+\begin{itemize}
+  \item On Modularity of neural networks pt 1 --- Week 1
+  \item On Modularity of neural networks pt 2 --- Week 2
+  \item Cycles Go Brr: limit cycles are Da G.O.A.Ts --- Week 3
+  \item Experimenting on SNNs: finding cycles --- Week 4
+\end{itemize}
+
+\section{General AI Use Disclosure}\label{intro:sec:ai}
+I'm a staunch believer in not using LLMs when I learn things. For most of these posts, I'll only use LLMs as a grammar editor and for code cleanup. I'll also use them to find papers I can describe but forgot to save, and occasionally to find follow-up papers if my Connected Papers subscription runs out. Each blog will have an AI disclosure section at the top (I'm still figuring out how to share chats securely). Hand derivations will link to a Box folder or Git repo as proof, though I may use LLMs to typeset them to save time. If I do use an LLM to generate code, I'll share the pseudocode I prompted it with. As usual, this website is fully vibe-coded (I don't remember the last time I wrote HTML/CSS/JS), but the blog content will not be.
+
+\end{document}

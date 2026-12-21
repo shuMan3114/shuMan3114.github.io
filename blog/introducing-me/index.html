@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
+<title>Introducing Me! — Himanshu</title>
+<meta name="description" content="Hello everybody! This post explains why I’m writing blogs and how they’re organised, and keeps a running list of posts that are published or in the works.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ibarra+Real+Nova:ital,wght@0,400;0,600;0,700;1,400&family=Public+Sans:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"
+  onload="document.querySelectorAll('.article .math').forEach(el => katex.render(el.textContent, el, {displayMode: el.classList.contains('display'), throwOnError: false}))"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="scrim"></div>
+<header class="site-head">
+  <div class="wrap">
+    <a class="logo" href="../../index.html"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect width="10" height="10" fill="#000"/><rect x="14" y="14" width="10" height="10" fill="#000"/></svg><span>Himanshu</span></a>
+    <button class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+      <svg width="24" height="18" viewBox="0 0 24 18" aria-hidden="true"><g fill="#000"><rect width="24" height="2"/><rect y="8" width="24" height="2"/><rect y="16" width="24" height="2"/></g></svg>
+    </button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="../../index.html#/about">About</a>
+      <a href="../../index.html#/interests">Interests</a>
+      <a href="../../index.html#/research">Research</a>
+      <a href="../../index.html#/corporate">Corporate</a>
+      <a href="../../index.html#/collaborations">Collaborations</a>
+      <a href="../index.html" class="current">Blog</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="wrap">
+<article class="article">
+  <span class="when">20 Dec 2026</span>
+  <h1>Introducing Me!</h1>
+  <blockquote class="dek"><p>Hello everybody! This post explains why I’m writing blogs and how they’re organised, and keeps a running list of posts that are published or in the works.</p></blockquote>
+  <div class="post-body">
+<p>Before anything else, a bit about me. I’m a CS senior at UIUC (with a math minor) and I work on how neural networks learn, mainly learning dynamics, learning rules and how the structure of a network shapes what it can learn. I’ve written a couple of papers along the way and I’m currently applying to grad school.</p>
+<figure id="intro:fig:intro">
+<img src="intro-figure.jpg" />
+<figcaption><strong>Figure 1.</strong> </figcaption>
+</figure>
+<h2 data-number="1" id="intro:sec:why"><span class="header-section-number">1</span> Why Blog? Why Now?</h2>
+<p>The short answer: the blog keeps me from going insane over grad application anxiety, and keeps me busy instead of rotting in bed :).</p>
+<p>The longer answer is that after writing a couple of manuscripts and taking a research-heavy class on campus, I realised that being able to communicate your own thought process is a vital skill. LLMs make it easier to standardise this, but I feel unsatisfied every time an LLM “polishes” my work. So a semester ago, I decided to start practising writing and explaining hard concepts to different audiences. I made a portfolio page with a blog section, which then sat idle for about four months.</p>
+<figure id="intro:fig:the">
+<img src="proud-of-the.png" />
+<figcaption><strong>Figure 2.</strong> Me being proud of “The”. (Meme via <a href="https://www.pinterest.com/ideas/writing-research-paper-meme/932878680941/">Pinterest</a>.)</figcaption>
+</figure>
+<p>This semester I was introduced to the “less is more” philosophy: one neatly explained result is always better than a pile of rushed ones. Professor Engelken also said, “Good scientists know how to present to their audience; bad scientists hide behind the technicality hoping they come off as smart.” I felt I was one of the bad scientists, so these blogs are my attempt at tailoring content to the audience I want to reach. Each blog (or each subsection of a blog) will have a tag for the audience I’m writing for. There are two tags for now: Biology and Math.</p>
+<p>Winter break is the perfect time to get into writing, and keeping busy will keep me sane until I’m back to schoolwork and research.</p>
+<h2 data-number="2" id="intro:sec:topics"><span class="header-section-number">2</span> Different Types of Blogs and Topics Covered</h2>
+<p>Now that you know my motivation and my big-picture goals, it’s time to narrow down the general topics and explain why I picked them, before getting into the different types of blogs.</p>
+<p>The first theme is how neural networks learn tasks. Even when the task is the same, there are two sources of variation in how a network learns it:</p>
+<ol>
+<li><p>How does the learning rule used to train a network determine what it can learn?</p></li>
+<li><p>How does the connectivity between neurons (the architecture) determine what it can learn?</p></li>
+</ol>
+<p>Both questions came from being told that training neural networks was a dark art, and that different optimizers and regularizers had to be used to get the best possible performance. I hope these posts will work as reviews, fun small tutorials and experiments. In short, most of them will be, as Lazarbeam puts it, me doing “Dum Shit Science”.</p>
+<p>The second theme is safety, which means understanding neural networks that are considerably larger and keeping them from being used to cause harm. This covers mechanistic interp and bio x safety. Why these topics? Well, as usual, I have a deep interest in interp and in safety in general (given the recent events, like the OpenAI/Hugging Face incident discussed in Anthropic’s August 2026 Risk Report <span class="citation" data-cites="anthropic2026riskreport">(Anthropic 2026)</span>). In particular, I’m a huge believer that there is an elegant (mathematical) way to understand what each neuron does (yes, I’m aware of Goodfire’s recent articles). However, my introduction to interp has been very rushed, and I still consider myself a bit too far behind in the field to make a contribution. So these posts will be explainers, me reproducing some results, or me arguing for the bigger-picture view above.</p>
+<p>For bio x safety, it’s a combination of prior interest and genuine fear. In high school, I was interested in using gene-editing mechanisms to combat antibiotic-resistant bacteria. I was also curious whether ML could dig through genomic data to find insights, or predict the probability of a mutation arising in bacteria given the conditions they were exposed to. Four years later, some of my wildest dreams of using ML/AI to combat antibiotic resistance might become a reality. However, I’m more concerned about how these tools could also be used to engineer widespread suffering, worst of all through viruses or bacteria whose mutations can be passed off as natural selection, with no concrete way to trace them back to the perpetrators. So in the long run, these posts will mainly review the biosecurity field and share some of my opinions and next steps. As usual, I still believe we can mathematically prevent certain protein configurations / foldings from being generated by the AI model in question, and I’m excited to see if this holds up in practical implementations or as I read through the literature!!</p>
+<p>As for the types of blogs, most posts will be one of three kinds. Some will be mini reviews of a field or a line of papers, some will be explainers and tutorials that slowly walk through one idea (sometimes a key theorem from a book I’m reading), and some will be small experiments where I reproduce a result or poke at something I’m curious about. Below is the list of what’s planned for each topic, with the week each post should come out. I’m aiming for 3–4 posts a week across the topics, and at least one a week no matter what. It will change as I read more, and posts will get linked here as they come out.</p>
+<h2 data-number="3" id="intro:sec:list"><span class="header-section-number">3</span> Blogs Published / Blogs Planned</h2>
+<p>Week 1 starts on December 22.</p>
+<p>Introducing Me! (this post)</p>
+<h3 data-number="3.1" id="plan:interp"><span class="header-section-number">3.1</span> Interp</h3>
+<ul>
+<li><p>My biased view of interpretability pt 1: what kinda hoc’er are you — Week 1</p></li>
+<li><p>My biased view of interpretability pt 2: SAEs and why I love them — Week 2</p></li>
+<li><p>Who’s good and why are they fire pt 1: A tutorial of neural geometry — Week 3</p></li>
+<li><p>Who’s good and why are they fire pt 2: A tutorial of steering on manifolds — Week 4</p></li>
+</ul>
+<h3 data-number="3.2" id="plan:learning-rules"><span class="header-section-number">3.2</span> Learning Rules</h3>
+<ul>
+<li><p>Fields be Mean pt 1: a mini review of statistical mechanics of learning — Week 1</p></li>
+<li><p>Fields be Mean pt 2: a mini review for spiking neural networks — Week 2</p></li>
+<li><p>Fields be Mean pt 3: concentrating at small sizes, and how we make them manageable — Week 3</p></li>
+<li><p>Playing around with eml forms in SNNs — Week 3</p></li>
+<li><p>How much of a Jacobian do we need for SNN learning? — Week 4</p></li>
+</ul>
+<h3 data-number="3.3" id="plan:bio-x-safety"><span class="header-section-number">3.3</span> Bio x Safety</h3>
+<ul>
+<li><p>Fold them ’Teins: are reliable safeguards for proteins achievable? — Week 1</p></li>
+<li><p>Tying Da Knot: another fun perspective on proteins and how they work — Week 2</p></li>
+<li><p>Understanding CRISPR and other gene editors: a mathematical perspective — Week 3</p></li>
+<li><p>Who dat izzz: screening inputs and not outputs, and my opinions / fun experiments — Week 4</p></li>
+</ul>
+<h3 data-number="3.4" id="plan:structure-dynamics"><span class="header-section-number">3.4</span> Structure &amp; Dynamics</h3>
+<ul>
+<li><p>On Modularity of neural networks pt 1 — Week 1</p></li>
+<li><p>On Modularity of neural networks pt 2 — Week 2</p></li>
+<li><p>Cycles Go Brr: limit cycles are Da G.O.A.Ts — Week 3</p></li>
+<li><p>Experimenting on SNNs: finding cycles — Week 4</p></li>
+</ul>
+<h2 data-number="4" id="intro:sec:ai"><span class="header-section-number">4</span> General AI Use Disclosure</h2>
+<p>I’m a staunch believer in not using LLMs when I learn things. For most of these posts, I’ll only use LLMs as a grammar editor and for code cleanup. I’ll also use them to find papers I can describe but forgot to save, and occasionally to find follow-up papers if my Connected Papers subscription runs out. Each blog will have an AI disclosure section at the top (I’m still figuring out how to share chats securely). Hand derivations will link to a Box folder or Git repo as proof, though I may use LLMs to typeset them to save time. If I do use an LLM to generate code, I’ll share the pseudocode I prompted it with. As usual, this website is fully vibe-coded (I don’t remember the last time I wrote HTML/CSS/JS), but the blog content will not be.</p>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-anthropic2026riskreport" class="csl-entry" role="listitem">
+Anthropic. 2026. <em>Risk Report: August 2026</em>. Anthropic. <a href="https://www.anthropic.com/aug-2026-risk-report">https://www.anthropic.com/aug-2026-risk-report</a>.
+</div>
+</div>
+
+  </div>
+  
+  <nav class="prevnext"></nav>
+  <p style="margin-top:2.5rem"><a class="btn" href="../index.html">All posts</a></p>
+</article>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <a class="logo" href="../../index.html"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect width="10" height="10"/><rect x="14" y="14" width="10" height="10"/></svg><span>Himanshu</span></a>
+    <small>Urbana-Champaign, Illinois</small>
+    <div class="socials">
+      <a href="https://github.com/shuMan3114" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.7.5.7 5.6.7 11.9c0 5 3.3 9.3 7.8 10.8.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 1.8 2.7 1.3 3.4 1 .1-.7.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .4.2.7.8.6a11.4 11.4 0 0 0 7.8-10.8C23.3 5.6 18.3.5 12 .5z"/></svg></a>
+      <a href="https://scholar.google.com/citations?user=BhUfEs8AAAAJ&amp;hl=en" aria-label="Google Scholar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 1 8l11 6 9-4.9V16h2V8L12 2zM5 13.2V17c0 2.2 3.1 4 7 4s7-1.8 7-4v-3.8l-7 3.8-7-3.8z"/></svg></a>
+      <a href="mailto:himanshu.udupi@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20v14H2V5zm10 8L3.2 7H20.8L12 13z"/></svg></a>
+    </div>
+  </div>
+</footer>
+<script>
+const head = document.querySelector(".site-head");
+addEventListener("scroll", () => head.classList.toggle("stuck", window.scrollY > 24));
+const burger = document.querySelector(".burger"), scrim = document.querySelector(".scrim");
+function closeNav(){ document.body.classList.remove("nav-open"); burger.setAttribute("aria-expanded","false"); }
+burger.addEventListener("click", () => { const o = document.body.classList.toggle("nav-open"); burger.setAttribute("aria-expanded", String(o)); });
+scrim.addEventListener("click", closeNav);
+addEventListener("keydown", e => { if (e.key === "Escape") closeNav(); });
+</script>
+</body>
+</html>

@@ -8,6 +8,8 @@
 # Posts above the first topic show at the top of the blog page (the intro goes there).
 # Lines starting with a single # are notes.
 
+Introducing Me! | 2026-12-20 | intro/introducing-me.tex
+
 ## Interp
 ## Learning Rules
 ## Bio x Safety
